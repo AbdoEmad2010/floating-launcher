@@ -245,7 +245,18 @@ class FloatingService : Service() {
                 val li = pm.getLaunchIntentForPackage(pkg)
                 if (li != null) {
                     li.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    startActivity(li)
+                    try {
+                        val dm = resources.displayMetrics
+                        val w = (dm.widthPixels * 0.85).toInt()
+                        val h = (dm.heightPixels * 0.6).toInt()
+                        val left = (dm.widthPixels - w) / 2
+                        val top = (dm.heightPixels - h) / 3
+                        val opts = android.app.ActivityOptions.makeBasic()
+                        opts.setLaunchBounds(android.graphics.Rect(left, top, left + w, top + h))
+                        startActivity(li, opts.toBundle())
+                    } catch (e: Exception) {
+                        startActivity(li)
+                    }
                 }
                 closePanel()
             }
