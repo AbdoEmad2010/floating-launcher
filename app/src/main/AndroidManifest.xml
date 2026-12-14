@@ -16,7 +16,7 @@
     <application
         android:allowBackup="true"
         android:icon="@drawable/icon"
-        android:label="زر عبدو"
+        android:label="Abdo Launcher"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
