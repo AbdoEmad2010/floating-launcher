@@ -283,6 +283,25 @@ class FloatingService : Service() {
         closePanel()
     }
 
+    private fun openDnd() {
+        try {
+            startActivity(
+                Intent("android.settings.ZEN_MODE_SETTINGS")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        } catch (e: Exception) {
+            try {
+                startActivity(
+                    Intent(Settings.ACTION_SOUND_SETTINGS)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            } catch (e2: Exception) {
+                toast("مش موجود على الجهاز")
+            }
+        }
+        closePanel()
+    }
+
     private fun toggleTorch() {
         try {
             val cm = getSystemService(Context.CAMERA_SERVICE) as CameraManager
@@ -375,7 +394,7 @@ class FloatingService : Service() {
         row2.setPadding(0, dp(6), 0, 0)
         row2.addView(quickTile("📷", "كاميرا") { open(Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)) }, weight())
         row2.addView(quickTile("☎️", "اتصال") { open(Intent(Intent.ACTION_DIAL)) }, weight())
-        row2.addView(quickTile("🎮", "وضع اللعب") { open(Intent(Settings.ACTION_ZEN_MODE_SETTINGS)) }, weight())
+        row2.addView(quickTile("🎮", "وضع اللعب") { openDnd() }, weight())
         row2.addView(quickTile("⚙️", "إعدادات") { open(Intent(Settings.ACTION_SETTINGS)) }, weight())
         card.addView(row2)
 
